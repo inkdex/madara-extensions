@@ -6,6 +6,6 @@ import { basePbConfig } from "../generic/config";
 let pbConfig = basePbConfig;
 
 pbConfig.name = "Manhuaus";
-pbConfig.description = "Extension that pulls content from manhuaus.com.";
+pbConfig.description = "Extension that pulls content from manhuaus.club.";
 
 export default pbConfig;
