@@ -3,9 +3,10 @@
 
 import { basePbConfig } from "../generic/config";
 
-let pbConfig = basePbConfig;
+let pbConfig = { ...basePbConfig };
 
 pbConfig.name = "Manhuaus";
 pbConfig.description = "Extension that pulls content from manhuaus.club.";
+pbConfig.version = "1.0.0-alpha.14.1-k";
 
 export default pbConfig;
