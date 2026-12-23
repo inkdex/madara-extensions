@@ -1,5 +1,6 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Copyright © 2026 Inkdex */
+// SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import {
   type Chapter,
@@ -11,7 +12,7 @@ import {
 import type { CheerioAPI } from "cheerio";
 
 import { getUsePostIds } from "../generic/forms";
-import { MadaraGeneric } from "../generic/main";
+import type { MadaraGeneric } from "../generic/main";
 import { MadaraParser } from "../generic/parsers";
 
 // Overrides for ArthurScan's "Madara X" theme: `div.manga__item` search and
@@ -194,7 +195,7 @@ export class ArthurScanParser extends MadaraParser {
     );
     if (relativeMatch) {
       const [, numStr, unit] = relativeMatch;
-      return new Date(Date.now() - Number(numStr) * timeUnits[unit]);
+      return new Date(Date.now() - Number(numStr) * timeUnits[unit!]!);
     }
 
     const months: Record<string, string> = {

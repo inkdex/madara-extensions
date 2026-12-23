@@ -1,5 +1,6 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Copyright © 2026 Inkdex */
+// SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import {
   CloudflareError,
@@ -8,7 +9,7 @@ import {
   type Response,
 } from "@paperback/types";
 
-import { MadaraGeneric } from "./main";
+import type { MadaraGeneric } from "./main";
 
 export class MadaraInterceptor extends PaperbackInterceptor {
   source: MadaraGeneric;
