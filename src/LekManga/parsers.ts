@@ -1,5 +1,6 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Copyright © 2026 Inkdex */
+// SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { MadaraParser } from "../generic/parsers";
 
@@ -39,7 +40,7 @@ export class LekMangaParser extends MadaraParser {
     if (match) {
       const [, numStr, unit] = match;
       const number = Number(numStr);
-      return new Date(Date.now() - number * timeUnits[unit]);
+      return new Date(Date.now() - number * timeUnits[unit!]!);
     }
 
     const arabicMonths: Record<string, string> = {
