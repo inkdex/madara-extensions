@@ -2,12 +2,13 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import type { Form, PaperbackInterceptor } from "@paperback/types";
 import {
   BasicRateLimiter,
   ContentRating,
   CookieStorageInterceptor,
   DiscoverSectionType,
+  type Form,
+  type PaperbackInterceptor,
   URL,
   type Chapter,
   type ChapterDetails,
