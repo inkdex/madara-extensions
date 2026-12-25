@@ -1,8 +1,8 @@
 {
-  "buildTime": "2026-12-25T19:54:28.507Z",
+  "buildTime": "2026-12-25T23:31:42.328Z",
   "builtWith": {
-    "toolchain": "1.0.0-alpha.92",
-    "types": "1.0.0-alpha.92"
+    "toolchain": "1.0.0-alpha.95",
+    "types": "1.0.0-alpha.95"
   },
   "repository": {
     "name": "Madara Extensions (0.9)",
@@ -12,7 +12,7 @@
     {
       "name": "AllPornComic",
       "description": "Extension that pulls content from allporncomic.com.",
-      "version": "1.0.0-alpha.14",
+      "version": "1.0.0-alpha.15",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "ADULT",
@@ -36,7 +36,7 @@
     {
       "name": "ArthurScan",
       "description": "Extension that pulls content from arthurscan.xyz.",
-      "version": "1.0.0-alpha.16",
+      "version": "1.0.0-alpha.17",
       "icon": "icon.png",
       "language": "pt",
       "contentRating": "MATURE",
@@ -60,7 +60,7 @@
     {
       "name": "CoffeeManga",
       "description": "Extension that pulls content from coffeemanga.ink.",
-      "version": "1.0.0-alpha.16",
+      "version": "1.0.0-alpha.17",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "MATURE",
@@ -84,7 +84,7 @@
     {
       "name": "DragonTea",
       "description": "Extension that pulls content from dragontea.ink.",
-      "version": "1.0.0-alpha.14",
+      "version": "1.0.0-alpha.15",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "MATURE",
@@ -108,7 +108,7 @@
     {
       "name": "GourmetScans",
       "description": "Extension that pulls content from gourmetsupremacy.com.",
-      "version": "1.0.0-alpha.14",
+      "version": "1.0.0-alpha.15",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "MATURE",
@@ -132,7 +132,7 @@
     {
       "name": "HiperDex",
       "description": "Extension that pulls content from hiperdex.com.",
-      "version": "1.0.0-alpha.15",
+      "version": "1.0.0-alpha.16",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "ADULT",
@@ -156,7 +156,7 @@
     {
       "name": "KunManga",
       "description": "Extension that pulls content from kunmanga.co.uk.",
-      "version": "1.0.0-alpha.14",
+      "version": "1.0.0-alpha.15",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "SAFE",
@@ -180,7 +180,7 @@
     {
       "name": "LHTranslation",
       "description": "Extension that pulls content from lhtranslation.net.",
-      "version": "1.0.0-alpha.15",
+      "version": "1.0.0-alpha.16",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "SAFE",
@@ -204,7 +204,7 @@
     {
       "name": "LekManga",
       "description": "Extension that pulls content from mangalik.net.",
-      "version": "1.0.0-alpha.14",
+      "version": "1.0.0-alpha.15",
       "icon": "icon.png",
       "language": "ar",
       "contentRating": "SAFE",
@@ -228,7 +228,7 @@
     {
       "name": "LilyManga",
       "description": "Extension that pulls content from lilymanga.net.",
-      "version": "1.0.0-alpha.15",
+      "version": "1.0.0-alpha.16",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "MATURE",
@@ -252,7 +252,7 @@
     {
       "name": "MadaraDex",
       "description": "Extension that pulls content from madaradex.org.",
-      "version": "1.0.0-alpha.15",
+      "version": "1.0.0-alpha.16",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "ADULT",
@@ -276,7 +276,7 @@
     {
       "name": "Manga3asq",
       "description": "Extension that pulls content from 3asq.pro.",
-      "version": "1.0.0-alpha.14",
+      "version": "1.0.0-alpha.15",
       "icon": "icon.png",
       "language": "ar",
       "contentRating": "SAFE",
@@ -300,7 +300,7 @@
     {
       "name": "MangaDistrict",
       "description": "Extension that pulls content from mangadistrict.com.",
-      "version": "1.0.0-alpha.12",
+      "version": "1.0.0-alpha.13",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "ADULT",
@@ -324,7 +324,7 @@
     {
       "name": "MangaOrigines",
       "description": "Extension that pulls content from mangas-origines.fr.",
-      "version": "1.0.0-alpha.14",
+      "version": "1.0.0-alpha.15",
       "icon": "icon.png",
       "language": "fr",
       "contentRating": "MATURE",
@@ -348,7 +348,7 @@
     {
       "name": "MangaReadOrg",
       "description": "Extension that pulls content from mangaread.org.",
-      "version": "1.0.0-alpha.17",
+      "version": "1.0.0-alpha.18",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "SAFE",
@@ -372,7 +372,7 @@
     {
       "name": "MangaScantrad",
       "description": "Extension that pulls content from manga-scantrad.io.",
-      "version": "1.0.0-alpha.15",
+      "version": "1.0.0-alpha.16",
       "icon": "icon.png",
       "language": "fr",
       "contentRating": "MATURE",
@@ -396,7 +396,7 @@
     {
       "name": "MangaZin",
       "description": "Extension that pulls content from mangazin.org.",
-      "version": "1.0.0-alpha.14",
+      "version": "1.0.0-alpha.15",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "MATURE",
@@ -420,7 +420,7 @@
     {
       "name": "ManhuaPlus",
       "description": "Extension that pulls content from manhuaplus.com.",
-      "version": "1.0.0-alpha.14",
+      "version": "1.0.0-alpha.15",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "MATURE",
@@ -444,7 +444,7 @@
     {
       "name": "Manhuaus",
       "description": "Extension that pulls content from manhuaus.com.",
-      "version": "1.0.0-alpha.14",
+      "version": "1.0.0-alpha.15",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "SAFE",
@@ -468,7 +468,7 @@
     {
       "name": "ManhwaClub",
       "description": "Extension that pulls content from manhwaclub.net.",
-      "version": "1.0.0-alpha.4",
+      "version": "1.0.0-alpha.5",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "ADULT",
@@ -492,7 +492,7 @@
     {
       "name": "ManhwaRaw",
       "description": "Extension that pulls content from manhwa-raw.com.",
-      "version": "1.0.0-alpha.15",
+      "version": "1.0.0-alpha.16",
       "icon": "icon.png",
       "language": "ko",
       "contentRating": "ADULT",
@@ -516,7 +516,7 @@
     {
       "name": "ManhwaTop",
       "description": "Extension that pulls content from manhwatop.com.",
-      "version": "1.0.0-alpha.15",
+      "version": "1.0.0-alpha.16",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "MATURE",
@@ -540,7 +540,7 @@
     {
       "name": "SamuraiScan",
       "description": "Extension that pulls content from samurai.j5z.xyz.",
-      "version": "1.0.0-alpha.14",
+      "version": "1.0.0-alpha.15",
       "icon": "icon.png",
       "language": "es",
       "contentRating": "MATURE",
@@ -564,7 +564,7 @@
     {
       "name": "SetsuScans",
       "description": "Extension that pulls content from setsuscans.com.",
-      "version": "1.0.0-alpha.15",
+      "version": "1.0.0-alpha.16",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "MATURE",
@@ -588,7 +588,7 @@
     {
       "name": "ToonGod",
       "description": "Extension that pulls content from toongod.com.",
-      "version": "1.0.0-alpha.14",
+      "version": "1.0.0-alpha.15",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "ADULT",
@@ -612,7 +612,7 @@
     {
       "name": "Toonily",
       "description": "Extension that pulls content from toonily.com.",
-      "version": "1.0.0-alpha.15",
+      "version": "1.0.0-alpha.16",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "ADULT",
@@ -636,7 +636,7 @@
     {
       "name": "UToon",
       "description": "Extension that pulls content from utoon.net.",
-      "version": "1.0.0-alpha.15",
+      "version": "1.0.0-alpha.16",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "ADULT",
@@ -660,7 +660,7 @@
     {
       "name": "WebtoonXYZ",
       "description": "Extension that pulls content from webtoon.xyz.",
-      "version": "1.0.0-alpha.14",
+      "version": "1.0.0-alpha.15",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "ADULT",
@@ -684,7 +684,7 @@
     {
       "name": "YaoiScan",
       "description": "Extension that pulls content from yaoiscan.com.",
-      "version": "1.0.0-alpha.12",
+      "version": "1.0.0-alpha.13",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "ADULT",
