@@ -30,7 +30,6 @@ Paperback extensions for websites which use the generic Madara theme.
 - [ManhwaClub](https://manhwaclub.net)
 - [ManhwaRaw](https://manhwaraw.com)
 - [ManhwaTop](https://manhwatop.com)
-- [SamuraiScan](https://samurai.j5z.xyz)
 - [SetsuScans](https://setsuscans.com)
 - [ToonGod](https://toongod.com)
 - [Toonily](https://toonily.com)
