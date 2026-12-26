@@ -1,5 +1,5 @@
 {
-  "buildTime": "2026-12-26T15:34:39.375Z",
+  "buildTime": "2026-12-26T15:51:01.526Z",
   "builtWith": {
     "toolchain": "1.0.0-alpha.95",
     "types": "1.0.0-alpha.95"
@@ -368,30 +368,6 @@
         }
       ],
       "id": "MangaScantrad"
-    },
-    {
-      "name": "MangaZin",
-      "description": "Extension that pulls content from mangazin.org.",
-      "version": "1.0.0-alpha.15",
-      "icon": "icon.png",
-      "language": "en",
-      "contentRating": "MATURE",
-      "capabilities": [
-        1,
-        16,
-        4,
-        32,
-        64
-      ],
-      "badges": [],
-      "developers": [
-        {
-          "name": "Inkdex",
-          "website": "https://inkdex.github.io",
-          "github": "https://github.com/inkdex"
-        }
-      ],
-      "id": "MangaZin"
     },
     {
       "name": "ManhuaPlus",
