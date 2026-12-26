@@ -25,7 +25,6 @@ Paperback extensions for websites which use the generic Madara theme.
 - [MangaDistrict](https://mangadistrict.com)
 - [MangaReadOrg](https://mangaread.org)
 - [MangaScantrad](https://manga-scantrad.io)
-- [MangaZin](https://mangazin.org)
 - [ManhuaPlus](https://manhuaplus.com)
 - [Manhuas](https://manhuaus.com)
 - [ManhwaClub](https://manhwaclub.net)
