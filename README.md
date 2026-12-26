@@ -23,7 +23,6 @@ Paperback extensions for websites which use the generic Madara theme.
 - [MadaraDex](https://madaradex.org)
 - [Manga3asq](https://3asq.pro)
 - [MangaDistrict](https://mangadistrict.com)
-- [MangaOrigines](https://mangas-origines.fr)
 - [MangaReadOrg](https://mangaread.org)
 - [MangaScantrad](https://manga-scantrad.io)
 - [MangaZin](https://mangazin.org)
