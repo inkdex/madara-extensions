@@ -1,5 +1,5 @@
 {
-  "buildTime": "2026-12-26T15:51:01.526Z",
+  "buildTime": "2026-12-26T16:07:57.531Z",
   "builtWith": {
     "toolchain": "1.0.0-alpha.95",
     "types": "1.0.0-alpha.95"
@@ -488,30 +488,6 @@
         }
       ],
       "id": "ManhwaTop"
-    },
-    {
-      "name": "SamuraiScan",
-      "description": "Extension that pulls content from samurai.j5z.xyz.",
-      "version": "1.0.0-alpha.15",
-      "icon": "icon.png",
-      "language": "es",
-      "contentRating": "MATURE",
-      "capabilities": [
-        1,
-        16,
-        4,
-        32,
-        64
-      ],
-      "badges": [],
-      "developers": [
-        {
-          "name": "Inkdex",
-          "website": "https://inkdex.github.io",
-          "github": "https://github.com/inkdex"
-        }
-      ],
-      "id": "SamuraiScan"
     },
     {
       "name": "SetsuScans",
