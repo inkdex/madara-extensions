@@ -1,5 +1,6 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Copyright © 2026 Inkdex */
+// SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import {
   type Chapter,
@@ -13,10 +14,10 @@ import {
   type TagSection,
 } from "@paperback/types";
 import type { Cheerio, CheerioAPI } from "cheerio";
-import { Element } from "domhandler"; // Import Element from domhandler
+import type { Element } from "domhandler"; // Import Element from domhandler
 
 import { getUseHQThumbnails, getUsePostIds } from "./forms";
-import { MadaraGeneric } from "./main";
+import type { MadaraGeneric } from "./main";
 import { decryptData, extractVariableValues } from "./utils";
 
 export class MadaraParser {
@@ -436,7 +437,7 @@ export class MadaraParser {
     if (match) {
       const [, numStr, unit] = match;
       const number = Number(numStr);
-      return new Date(Date.now() - number * timeUnits[unit]);
+      return new Date(Date.now() - number * timeUnits[unit!]!);
     }
 
     return new Date(date);

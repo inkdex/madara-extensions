@@ -1,5 +1,6 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Copyright © 2026 Inkdex */
+// SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { MadaraGeneric } from "../generic/main";
 import pbconfig from "./pbconfig";
@@ -14,7 +15,7 @@ class ManhwaClubExtension extends MadaraGeneric {
       contentRating: pbconfig.contentRating,
       language: pbconfig.language,
       usePostIds: true,
-      chapterEndpoint: 0,
+      chapterEndpoint: 1,
     });
   }
 }

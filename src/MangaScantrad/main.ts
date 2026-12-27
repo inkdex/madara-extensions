@@ -1,10 +1,12 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Copyright © 2026 Inkdex */
+// SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { MadaraGeneric } from "../generic/main";
+import { MangaScantradParser } from "./parsers";
 import pbconfig from "./pbconfig";
 
-const DOMAIN: string = "https://manga-scantrad.io";
+const DOMAIN: string = "https://manga-scantrad.com";
 
 class MangaScantradExtension extends MadaraGeneric {
   constructor() {
@@ -15,6 +17,7 @@ class MangaScantradExtension extends MadaraGeneric {
       language: pbconfig.language,
       usePostIds: true,
       chapterEndpoint: 1,
+      parser: new MangaScantradParser(),
     });
   }
 }

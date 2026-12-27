@@ -1,5 +1,6 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Copyright © 2026 Inkdex */
+// SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import {
   type Chapter,
@@ -12,7 +13,7 @@ import {
 } from "@paperback/types";
 import type { CheerioAPI } from "cheerio";
 
-import { MadaraGeneric } from "../generic/main";
+import type { MadaraGeneric } from "../generic/main";
 import { MadaraParser } from "../generic/parsers";
 import { BOOK_TYPES, type BookType, type ParsedSynopsis } from "./models";
 
@@ -341,7 +342,7 @@ export function parseSynopsis(synopsisText: string): ParsedSynopsis {
   const bookTypes: BookType[] = [];
   const alternativeNames: string[] = [];
 
-  for (const part of readMatch[1].split(/\s*\/\s*/)) {
+  for (const part of readMatch[1]!.split(/\s*\/\s*/)) {
     const token = part.trim();
     if (!token) continue;
 

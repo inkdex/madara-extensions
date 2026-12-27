@@ -1,5 +1,7 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Copyright © 2026 Inkdex */
+// SPDX-FileCopyrightText: 2024 Paperback Community
+// SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later AND MIT
 
 /* Adapted from Nicartjay's reference source:
  * https://github.com/Nicartjay/PaperbackExt/blob/0.9/stable/src/Utoon/main.ts */

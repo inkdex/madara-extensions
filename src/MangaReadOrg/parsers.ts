@@ -1,5 +1,6 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Copyright © 2026 Inkdex */
+// SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { MadaraParser } from "../generic/parsers";
 
@@ -7,7 +8,7 @@ export class MangaReadOrgParser extends MadaraParser {
   override parseDate = (dateString: string) => {
     const [day, month, year] = dateString.split(".").map(Number);
 
-    const parseDate = new Date(year, month - 1, day);
+    const parseDate = new Date(year!, month! - 1, day);
     if (parseDate.getFullYear() == year) {
       return parseDate;
     }
@@ -37,7 +38,7 @@ export class MangaReadOrgParser extends MadaraParser {
     if (match) {
       const [, numStr, unit] = match;
       const number = Number(numStr);
-      return new Date(Date.now() - number * timeUnits[unit]);
+      return new Date(Date.now() - number * timeUnits[unit!]!);
     }
 
     return new Date(date);

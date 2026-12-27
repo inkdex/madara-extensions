@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # Madara Extensions
 
 Paperback extensions for websites which use the generic Madara theme.
@@ -17,16 +23,13 @@ Paperback extensions for websites which use the generic Madara theme.
 - [MadaraDex](https://madaradex.org)
 - [Manga3asq](https://3asq.pro)
 - [MangaDistrict](https://mangadistrict.com)
-- [MangaOrigines](https://mangas-origines.fr)
 - [MangaReadOrg](https://mangaread.org)
 - [MangaScantrad](https://manga-scantrad.io)
-- [MangaZin](https://mangazin.org)
 - [ManhuaPlus](https://manhuaplus.com)
 - [Manhuas](https://manhuaus.com)
 - [ManhwaClub](https://manhwaclub.net)
 - [ManhwaRaw](https://manhwaraw.com)
 - [ManhwaTop](https://manhwatop.com)
-- [SamuraiScan](https://samurai.j5z.xyz)
 - [SetsuScans](https://setsuscans.com)
 - [ToonGod](https://toongod.com)
 - [Toonily](https://toonily.com)
