@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { type TestLogger } from "@paperback/types";
+import { ContentRating, type TestLogger } from "@paperback/types";
 import { expect } from "chai";
 import * as cheerio from "cheerio";
 
@@ -13,6 +13,21 @@ import { TestSuite, registerDefaultTests } from "./suite.js";
 export async function runTests(logger: TestLogger) {
   const suite = new TestSuite("Manhuaus tests", logger);
   registerDefaultTests(suite, Manhuaus, sourceInfo);
+
+  suite.test("parses Manhuaus details", async () => {
+    const $ = cheerio.load(`
+      <h1 class="htitle">Example</h1>
+      <div class="rc-num">4</div>
+      <div class="hchips"><a href="/genre/mature/">Mature</a></div>
+    `);
+    const source = Object.assign(Object.create(Manhuaus), { getDirectoryPath: async () => "manga" });
+    const manga = await Manhuaus.parser.parseMangaDetails($, "123", source);
+    expect(manga.mangaInfo).to.include({
+      primaryTitle: "Example",
+      rating: 0.8,
+      contentRating: ContentRating.ADULT,
+    });
+  });
 
   suite.test("parses embedded chapter data", async () => {
     const $ = cheerio.load(

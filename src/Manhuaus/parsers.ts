@@ -21,15 +21,7 @@ export class ManhuausParser extends MadaraParser {
     mangaId: string,
     source: MadaraGeneric,
   ): Promise<SourceManga> {
-    const manga = await super.parseMangaDetails($, mangaId, source);
-    const info = manga.mangaInfo;
-    info.primaryTitle = $("h1.htitle").text().trim();
-    info.thumbnailUrl = encodeURI(await this.getImageSrc($(".hposter img").first(), source));
-    info.synopsis = $("#syn").text().trim();
-    info.rating = (parseFloat($(".rc-num").text()) || 0) / 5;
-    info.status =
-      $(".htag--status").text().trim().toLowerCase() === "completed" ? "Completed" : "Ongoing";
-    info.secondaryTitles = $(".sir")
+    const secondaryTitles = $(".sir")
       .filter((_, el) => $(el).find(".l").text().trim() === "Alternative")
       .find(".v")
       .text()
@@ -38,10 +30,34 @@ export class ManhuausParser extends MadaraParser {
     const tags = $(".hchips a")
       .toArray()
       .map((el) => ({ title: $(el).text().trim(), id: this.idCleaner($(el).attr("href") ?? "") }));
-    info.tagGroups = [{ title: "genres", id: "genres", tags }];
-    if (tags.some((tag) => ["adult", "mature"].includes(tag.title.toLowerCase())))
-      info.contentRating = ContentRating.ADULT;
-    return manga;
+    return {
+      mangaId,
+      mangaInfo: {
+        shareUrl: `${source.domain}/${await source.getDirectoryPath()}/${mangaId}`,
+        primaryTitle: $("h1.htitle").text().trim(),
+        thumbnailUrl: encodeURI(await this.getImageSrc($(".hposter img").first(), source)),
+        synopsis: $("#syn").text().trim(),
+        rating: (parseFloat($(".rc-num").text()) || 0) / 5,
+        status:
+          $(".htag--status").text().trim().toLowerCase() === "completed" ? "Completed" : "Ongoing",
+        secondaryTitles,
+        author: Application.decodeHTMLEntities(
+          $("div.author-content").first().text().replace("\\n", "").trim(),
+        ).replace("Updating", ""),
+        artist: Application.decodeHTMLEntities(
+          $("div.artist-content").first().text().replace("\\n", "").trim(),
+        ).replace("Updating", ""),
+        tagGroups: [{ title: "genres", id: "genres", tags }],
+        contentRating:
+          tags.some((tag) => ["adult", "mature"].includes(tag.title.toLowerCase())) ||
+          $("span.manga-title-badges.custom.adult").length > 0 ||
+          $("div.genres-content a").toArray().some((el) =>
+            ["adult", "mature"].includes($(el).text().toLowerCase()),
+          )
+            ? ContentRating.ADULT
+            : source.defaultContentRating,
+      },
+    };
   }
 
   override parseChapterList(
