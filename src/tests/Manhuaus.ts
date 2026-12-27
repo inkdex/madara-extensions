@@ -1,3 +1,6 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright © 2026 Inkdex */
+
 import { type TestLogger } from "@paperback/types";
 import { expect } from "chai";
 import * as cheerio from "cheerio";
