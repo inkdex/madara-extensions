@@ -2,8 +2,9 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import type { DiscoverSection, SearchResultItem, Tag } from "@paperback/types";
-import { load, type CheerioAPI } from "cheerio";
+import type { SearchResultItem, SourceManga, Tag } from "@paperback/types";
+import { load, type Cheerio, type CheerioAPI } from "cheerio";
+import type { Element } from "domhandler";
 
 import { getUsePostIds } from "../generic/forms";
 import type { MadaraGeneric } from "../generic/main";
@@ -19,43 +20,93 @@ export function parseGenres(body: string): Tag[] {
 }
 
 export class AllPornComicParser extends MadaraParser {
+  constructor(private readonly listingImage: (image: Cheerio<Element>) => Promise<string>) {
+    super();
+  }
+
   override async parseMangaDetails($: CheerioAPI, mangaId: string, source: MadaraGeneric) {
     $(".mdr-ci-cover").addClass("summary_image");
     $("h1.mdr-ci-title").parent().addClass("post-title");
 
     const manga = await super.parseMangaDetails($, mangaId, source);
-    if (!manga.mangaInfo.primaryTitle) throw new Error("No title found on the details page");
-    if (!manga.mangaInfo.thumbnailUrl) throw new Error("No cover found on the details page");
+    const info = manga.mangaInfo;
+    if (!info.primaryTitle) throw new Error("No title found on the details page");
+    if (!info.thumbnailUrl) throw new Error("No cover found on the details page");
+    info.shareUrl =
+      $('link[rel="canonical"]').attr("href") ?? $('meta[property="og:url"]').attr("content");
+    if ($(".mdr-ci-pill.status-end").length) info.status = "Completed";
+
+    const labels = $(".mdr-ci-details dt");
+    info.artist = labels
+      .filter(':contains("Artist")')
+      .next()
+      .find("a")
+      .toArray()
+      .map((artist) => $(artist).text().trim())
+      .join(", ");
+    const tags = labels
+      .filter(':contains("Genre")')
+      .next()
+      .find("a")
+      .toArray()
+      .map((genre) => ({
+        id: this.idCleaner($(genre).attr("href") ?? ""),
+        title: $(genre).text().trim(),
+      }));
+    info.tagGroups = [{ id: "genres", title: "Genres", tags }];
     return manga;
   }
 
-  override parseDiscoverSections($: CheerioAPI, section: DiscoverSection, source: MadaraGeneric) {
-    $("h3.mdr-cg-title").addClass("h5");
-    return super.parseDiscoverSections($, section, source);
+  override parseChapterList($: CheerioAPI, sourceManga: SourceManga, source: MadaraGeneric) {
+    const rows = $("li.wp-manga-chapter");
+    if (!rows.length) {
+      if ($(".mdr-ct-title small").text().trim() === "0") return [];
+      throw new Error("Chapter list not found on the series page");
+    }
+    const chapters = super.parseChapterList($, sourceManga, source);
+    if (chapters.length !== rows.length) throw new Error("Missing chapter ID");
+    for (const [index, chapter] of chapters.entries()) {
+      const title = rows.eq(index).find(".mdr-ct-name").text().trim();
+      const number = title.match(/^(?:ch(?:apter)?\.?\s*)?(\d+(?:\.\d+)?)/i)?.[1];
+      if (number) chapter.chapNum = Number(number);
+      if (title) chapter.title = title;
+    }
+    return chapters;
   }
 
-  async parseSearchPage(body: string, source: MadaraGeneric) {
+  async parseListing(body: string, kind: "search" | "discover") {
     const $ = load(body);
-    if (!$(".mdr-sr").length) throw new Error("Search results page not found");
+    const search = kind === "search";
+    const cards = $(search ? ".mdr-sr-card" : ".page-item-detail");
+    if (!cards.length && !(search && $(".mdr-sr-none").length)) {
+      throw new Error(`No series cards found on the ${kind} page`);
+    }
 
     const items: SearchResultItem[] = [];
-    const usePostIds = getUsePostIds(source.usePostIds);
-    for (const card of $(source.searchMangaSelector).toArray()) {
-      const link = $(".mdr-sr-title a", card);
+    const usePostIds = getUsePostIds();
+    for (const card of cards.toArray()) {
+      const link = $(search ? ".mdr-sr-title a" : ".mdr-cg-title a", card);
+      const cover = $(search ? ".mdr-sr-cover" : ".mdr-cg-cover", card);
       const mangaId = usePostIds
-        ? $(card).attr("data-post-id")
-        : this.idCleaner(link.attr("href") ?? "");
+        ? (search ? $(card) : cover).attr("data-post-id")
+        : link.attr("href")?.match(/\/porncomic\/([^/?#]+)\/?(?:[?#]|$)/)?.[1];
       const title = link.text().trim();
-      if (!mangaId) throw new Error("No series ID found in search result");
-      if (!title) throw new Error("No title found in search result");
+      if (!mangaId || (usePostIds && !/^\d+$/.test(mangaId))) {
+        throw new Error("Invalid series ID in listing");
+      }
+      if (!title) throw new Error("No title found in listing");
       const rating = $(".mdr-sr-rate", card).text().trim();
+      const chapter = $(".font-meta.chapter", card).first().text().trim();
       items.push({
         mangaId,
         title: Application.decodeHTMLEntities(title),
-        imageUrl: encodeURI(await this.getImageSrc($(".mdr-sr-cover img", card), source)),
-        subtitle: rating ? `⭐${rating}` : undefined,
+        imageUrl: encodeURI(await this.listingImage(cover.find("img"))),
+        subtitle: rating ? `⭐${rating}` : chapter || undefined,
       });
     }
-    return { items, hasNextPage: $(".mdr-sr-pager a.nextpostslink").length > 0 };
+    return {
+      items,
+      hasNextPage: $(search ? ".mdr-sr-pager a.nextpostslink" : "a.nextpostslink").length > 0,
+    };
   }
 }

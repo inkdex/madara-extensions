@@ -2,16 +2,23 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { URL, type SearchQuery, type SortingOption } from "@paperback/types";
+import {
+  DiscoverSectionType,
+  URL,
+  type DiscoverSection,
+  type DiscoverSectionItem,
+  type SearchQuery,
+  type SortingOption,
+} from "@paperback/types";
 
 import { MadaraGeneric } from "../generic/main";
 import type { MadaraSearchMetadata } from "../generic/models";
-import { DOMAIN, SEARCH_ID, type PageMetadata } from "./models";
-import { makeRequest } from "./network";
+import { DIRECTORY, DOMAIN, SEARCH_ID, type PageMetadata } from "./models";
+import { getDiscoverUrl, makeRequest } from "./network";
 import { AllPornComicParser, parseGenres } from "./parsers";
 import pbconfig from "./pbconfig";
 
-class AllPornComicExtension extends MadaraGeneric {
+class AllPornComic extends MadaraGeneric {
   declare parser: AllPornComicParser;
 
   constructor() {
@@ -21,9 +28,27 @@ class AllPornComicExtension extends MadaraGeneric {
       contentRating: pbconfig.contentRating,
       language: pbconfig.language,
       usePostIds: true,
-      parser: new AllPornComicParser(),
-      searchMangaSelector: ".mdr-sr-card",
+      parser: new AllPornComicParser((image) => this.parser.getImageSrc(image, this)),
+      directoryPath: DIRECTORY,
     });
+  }
+
+  override async getDiscoverSectionItems(
+    section: DiscoverSection,
+    metadata: PageMetadata | undefined,
+  ) {
+    const page = metadata?.page ?? 1;
+    const body = await makeRequest({
+      url: getDiscoverUrl(section.id, page),
+      method: "GET",
+    });
+    const { items, hasNextPage } = await this.parser.parseListing(body, "discover");
+    const results = items.map<DiscoverSectionItem>(({ mangaId, title, imageUrl, subtitle }) =>
+      section.type === DiscoverSectionType.featured
+        ? { type: "featuredCarouselItem", mangaId, title, imageUrl, supertitle: subtitle }
+        : { type: "simpleCarouselItem", mangaId, title, imageUrl, subtitle },
+    );
+    return { items: results, metadata: hasNextPage ? { page: page + 1 } : undefined };
   }
 
   override async fetchGenres() {
@@ -58,9 +83,10 @@ class AllPornComicExtension extends MadaraGeneric {
     }
 
     const body = await makeRequest({ url: url.toString(), method: "GET" });
-    const { items, hasNextPage } = await this.parser.parseSearchPage(body, this);
+    const { items, hasNextPage } = await this.parser.parseListing(body, "search");
     return { items, metadata: hasNextPage ? { page: page + 1 } : undefined };
   }
 }
 
-export const AllPornComic = new AllPornComicExtension();
+const extension = new AllPornComic();
+export { extension as AllPornComic };

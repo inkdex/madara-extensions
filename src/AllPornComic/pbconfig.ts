@@ -6,7 +6,7 @@ import { ContentRating } from "@paperback/types";
 
 import { basePbConfig, customVersion } from "../generic/config";
 
-const pbConfig = { ...basePbConfig, version: customVersion({ increasePrerelease: 1 }) };
+const pbConfig = { ...basePbConfig, version: customVersion({ increasePrerelease: 2 }) };
 
 pbConfig.name = "AllPornComic";
 pbConfig.description = "Extension that pulls content from allporncomic.com.";
