@@ -16,7 +16,6 @@ Paperback extensions for websites which use the generic Madara theme.
 - [DragonTea](https://dragontea.ink)
 - [GourmetScans](https://gourmetsupremacy.com)
 - [HiperDex](https://hiperdex.com)
-- [KunManga](https://kunmanga.co.uk)
 - [LekManga](https://mangalik.net)
 - [LHTranslation](https://lhtranslation.net)
 - [LilyManga](https://lilymanga.net)
