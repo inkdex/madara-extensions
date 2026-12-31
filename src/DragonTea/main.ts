@@ -2,12 +2,13 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import type { Cookie, Request } from "@paperback/types";
+
 import { MadaraGeneric } from "../generic/main";
+import { DOMAIN } from "./models";
 import pbconfig from "./pbconfig";
 
-const DOMAIN: string = "https://dragontea.ink";
-
-class DragonTeaExtension extends MadaraGeneric {
+class DragonTea extends MadaraGeneric {
   constructor() {
     super({
       domain: DOMAIN,
@@ -17,6 +18,11 @@ class DragonTeaExtension extends MadaraGeneric {
       usePostIds: true,
     });
   }
+
+  async cloudflareBypassCompleted(_request: Request, cookies: Cookie[]): Promise<void> {
+    await this.saveCloudflareBypassCookies(cookies);
+  }
 }
 
-export const DragonTea = new DragonTeaExtension();
+const extension = new DragonTea();
+export { extension as DragonTea };
