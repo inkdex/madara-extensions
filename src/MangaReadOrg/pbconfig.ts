@@ -8,6 +8,6 @@ let pbConfig = basePbConfig;
 
 pbConfig.name = "MangaReadOrg";
 pbConfig.description = "Extension that pulls content from mangaread.org.";
-pbConfig.version = customVersion({ increasePrerelease: 3 });
+pbConfig.version = customVersion({ increasePrerelease: 4 });
 
 export default pbConfig;
